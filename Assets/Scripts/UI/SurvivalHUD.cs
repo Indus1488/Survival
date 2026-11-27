@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using SurvivalEnvironment;
 
 // Простой временный интерфейс без Canvas: прицел, подсказка, уведомления о добыче
 // и список инвентаря по клавише Tab. Вешается на Capsule (объект игрока).
@@ -10,6 +11,11 @@ public class SurvivalHUD : MonoBehaviour
     public Inventory inventory;
     public PlayerInteractor interactor;
     public Key inventoryKey = Key.Tab;
+
+    [Header("Время и погода (находятся сами, если есть в сцене)")]
+    public bool showEnvironmentInfo = true;
+    public DayNightCycle dayNight;
+    public WeatherController weather;
 
     class Note
     {
@@ -26,6 +32,23 @@ public class SurvivalHUD : MonoBehaviour
     {
         if (inventory == null) inventory = GetComponent<Inventory>();
         if (interactor == null) interactor = GetComponent<PlayerInteractor>();
+    }
+
+    void Start()
+    {
+        if (dayNight == null) dayNight = FindFirstObjectByType<DayNightCycle>();
+        if (weather == null) weather = FindFirstObjectByType<WeatherController>();
+    }
+
+    static string WeatherName(WeatherType type)
+    {
+        switch (type)
+        {
+            case WeatherType.Cloudy: return "Облачно";
+            case WeatherType.Fog: return "Туман";
+            case WeatherType.Rain: return "Дождь";
+            default: return "Ясно";
+        }
     }
 
     void OnEnable()
@@ -92,6 +115,14 @@ public class SurvivalHUD : MonoBehaviour
         // Прицел
         GUI.color = Color.white;
         GUI.DrawTexture(new Rect(w / 2f - 2f, h / 2f - 2f, 4f, 4f), Texture2D.whiteTexture);
+
+        // Время суток и погода в левом верхнем углу
+        if (showEnvironmentInfo && dayNight != null)
+        {
+            string info = dayNight.TimeString;
+            if (weather != null) info += "   " + WeatherName(weather.ActiveWeather);
+            ShadowLabel(new Rect(24f, 16f, 420f, line), info, label);
+        }
 
         // Подсказка по центру под прицелом
         if (interactor != null && !string.IsNullOrEmpty(interactor.CurrentPrompt))

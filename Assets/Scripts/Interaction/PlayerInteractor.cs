@@ -33,6 +33,14 @@ public class PlayerInteractor : MonoBehaviour
         if (inventory == null) inventory = GetComponent<Inventory>();
     }
 
+    void OnDisable()
+    {
+        // Пока компонент выключен (например, открыто окно крафта), подсказки быть не должно
+        CurrentPrompt = "";
+        currentInteractable = null;
+        currentHittable = null;
+    }
+
     void Update()
     {
         if (playerCamera == null) return;
