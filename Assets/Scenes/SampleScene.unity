@@ -2328,13 +2328,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 59637687}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.04075256, y: -0.18183903, z: 0.16564655, w: 0.9684189}
-  m_LocalPosition: {x: 3.5, y: 1.6, z: 2}
+  m_LocalRotation: {x: 0.050904825, y: -0.17926212, z: 0.11097422, w: 0.976196}
+  m_LocalPosition: {x: 4.534, y: 0.935, z: 2.278}
   m_LocalScale: {x: 4, y: 0.2, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1137011997}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 8, y: -20, z: 11.558}
 --- !u!23 &59637689
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7587,231 +7587,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 181579456}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &182580194
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 182580200}
-  - component: {fileID: 182580199}
-  - component: {fileID: 182580198}
-  - component: {fileID: 182580197}
-  - component: {fileID: 182580196}
-  - component: {fileID: 182580195}
-  m_Layer: 0
-  m_Name: Environment
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &182580195
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182580194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c3d7c253f78fe54ca3fa1b48602c83d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.EnvironmentController
-  dayNight: {fileID: 182580199}
-  weather: {fileID: 182580197}
-  fog: {fileID: 182580196}
-  debugKeys: 1
-  nextWeatherKey: 99
-  addHourKey: 100
-  fastTimeKey: 101
-  fastTimeScale: 30
---- !u!114 &182580196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182580194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b169a530e70ff5e469ce58608935c3c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.FogController
-  controlFog: 1
-  baseDensity: 0.012
-  minDensity: 0.002
-  maxDensity: 0.15
-  nightTintBrightness: 0.08
---- !u!114 &182580197
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182580194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca6d1334ec47b794192bdfcef439241b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.WeatherController
-  weather: 0
-  transitionSeconds: 15
-  randomWeather: 0
-  randomIntervalSeconds: {x: 120, y: 300}
-  clear:
-    sunIntensity: 1
-    ambient: 1
-    exposure: 1
-    shadow: 1
-    desaturation: 0
-    cloudCover: 0
-    fogVisibility: 1
-    fogTint: {r: 0.6, g: 0.62, b: 0.65, a: 1}
-    fogTintAmount: 0
-    rain: 0
-  cloudy:
-    sunIntensity: 0.45
-    ambient: 0.85
-    exposure: 0.8
-    shadow: 0.5
-    desaturation: 0.35
-    cloudCover: 0.7
-    fogVisibility: 0.75
-    fogTint: {r: 0.6, g: 0.63, b: 0.66, a: 1}
-    fogTintAmount: 0.3
-    rain: 0
-  fog:
-    sunIntensity: 0.3
-    ambient: 0.8
-    exposure: 0.8
-    shadow: 0.3
-    desaturation: 0.4
-    cloudCover: 0.85
-    fogVisibility: 0.3
-    fogTint: {r: 0.72, g: 0.74, b: 0.76, a: 1}
-    fogTintAmount: 0.5
-    rain: 0
-  rain:
-    sunIntensity: 0.2
-    ambient: 0.7
-    exposure: 0.65
-    shadow: 0.2
-    desaturation: 0.5
-    cloudCover: 1
-    fogVisibility: 0.5
-    fogTint: {r: 0.45, g: 0.49, b: 0.54, a: 1}
-    fogTintAmount: 0.4
-    rain: 1
---- !u!114 &182580198
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182580194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0248d6aff68d79743bd9d5df8266dae3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.RainEffect
-  rainMaterial: {fileID: 2100000, guid: a42ec8096423ea440887da0054654aa4, type: 2}
-  followTarget: {fileID: 0}
-  maxEmissionRate: 1500
-  area: {x: 30, y: 30}
-  height: 13
-  fallSpeed: 26
-  color: {r: 0.75, g: 0.82, b: 0.95, a: 0.45}
---- !u!114 &182580199
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182580194}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff41fa88253d3b74490b7b2fb40edb54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.DayNightCycle
-  timeOfDay: 10
-  dayLengthMinutes: 20
-  timeScale: 1
-  paused: 0
-  sun: {fileID: 0}
-  sunriseHour: 6
-  sunsetHour: 18
-  maxSunElevation: 60
-  noonYaw: -35
-  shadowType: 2
-  nightEndHour: 4.5
-  morningHour: 6.5
-  dayHour: 12
-  eveningHour: 18.5
-  nightStartHour: 21.5
-  morning:
-    sunColor: {r: 1, g: 0.72, b: 0.5, a: 1}
-    sunIntensity: 0.8
-    shadowStrength: 0.85
-    ambientSky: {r: 0.45, g: 0.55, b: 0.7, a: 1}
-    ambientEquator: {r: 0.45, g: 0.45, b: 0.48, a: 1}
-    ambientGround: {r: 0.22, g: 0.2, b: 0.18, a: 1}
-    skyExposure: 0.9
-    reflectionIntensity: 0.8
-    fogColor: {r: 0.75, g: 0.68, b: 0.62, a: 1}
-    fogVisibilityMultiplier: 0.7
-  day:
-    sunColor: {r: 1, g: 0.95, b: 0.84, a: 1}
-    sunIntensity: 1.1
-    shadowStrength: 1
-    ambientSky: {r: 0.55, g: 0.68, b: 0.88, a: 1}
-    ambientEquator: {r: 0.6, g: 0.64, b: 0.66, a: 1}
-    ambientGround: {r: 0.28, g: 0.27, b: 0.24, a: 1}
-    skyExposure: 1
-    reflectionIntensity: 1
-    fogColor: {r: 0.62, g: 0.68, b: 0.72, a: 1}
-    fogVisibilityMultiplier: 1
-  evening:
-    sunColor: {r: 1, g: 0.55, b: 0.28, a: 1}
-    sunIntensity: 0.7
-    shadowStrength: 0.9
-    ambientSky: {r: 0.4, g: 0.38, b: 0.52, a: 1}
-    ambientEquator: {r: 0.42, g: 0.34, b: 0.32, a: 1}
-    ambientGround: {r: 0.16, g: 0.13, b: 0.12, a: 1}
-    skyExposure: 0.7
-    reflectionIntensity: 0.6
-    fogColor: {r: 0.65, g: 0.45, b: 0.38, a: 1}
-    fogVisibilityMultiplier: 0.85
-  night:
-    sunColor: {r: 0.45, g: 0.55, b: 0.85, a: 1}
-    sunIntensity: 0
-    shadowStrength: 0
-    ambientSky: {r: 0.04, g: 0.05, b: 0.1, a: 1}
-    ambientEquator: {r: 0.03, g: 0.035, b: 0.07, a: 1}
-    ambientGround: {r: 0.015, g: 0.015, b: 0.02, a: 1}
-    skyExposure: 0.05
-    reflectionIntensity: 0.05
-    fogColor: {r: 0.03, g: 0.04, b: 0.07, a: 1}
-    fogVisibilityMultiplier: 0.7
-  driveAmbient: 1
-  driveSkybox: 1
---- !u!4 &182580200
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182580194}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &188679831
 GameObject:
   m_ObjectHideFlags: 0
@@ -14923,7 +14698,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0.19}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17559,6 +17334,64 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 380378638}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &380769739
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.2002519
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.007207455
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10.3563595
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185793832496569501, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_Name
+      value: Ash 1 (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 1705896764570869175, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
 --- !u!1 &382060649
 GameObject:
   m_ObjectHideFlags: 0
@@ -19533,6 +19366,293 @@ Transform:
   - {fileID: 2000026307}
   m_Father: {fileID: 1878279071}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &454401370
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 454401376}
+  - component: {fileID: 454401375}
+  - component: {fileID: 454401374}
+  - component: {fileID: 454401373}
+  - component: {fileID: 454401372}
+  - component: {fileID: 454401371}
+  - component: {fileID: 454401377}
+  - component: {fileID: 454401380}
+  - component: {fileID: 454401379}
+  - component: {fileID: 454401378}
+  m_Layer: 0
+  m_Name: Environment
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &454401371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c3d7c253f78fe54ca3fa1b48602c83d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.EnvironmentController
+  dayNight: {fileID: 454401375}
+  weather: {fileID: 454401373}
+  fog: {fileID: 454401372}
+--- !u!114 &454401372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b169a530e70ff5e469ce58608935c3c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.FogController
+  fogEnabled: 1
+  fogMode: 3
+  baseVisibility: 140
+  minVisibility: 25
+  maxVisibility: 1000
+  smoothTime: 3
+--- !u!114 &454401373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca6d1334ec47b794192bdfcef439241b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.WeatherController
+  weather: 0
+  transitionSeconds: 15
+  randomWeather: 0
+  randomIntervalSeconds: {x: 120, y: 300}
+  clear:
+    sunIntensity: 1
+    ambient: 1
+    exposure: 1
+    shadow: 1
+    desaturation: 0
+    cloudCover: 0
+    fogVisibility: 1
+    fogTint: {r: 0.6, g: 0.62, b: 0.65, a: 1}
+    fogTintAmount: 0
+    rain: 0
+  cloudy:
+    sunIntensity: 0.45
+    ambient: 0.85
+    exposure: 0.8
+    shadow: 0.5
+    desaturation: 0.35
+    cloudCover: 0.7
+    fogVisibility: 0.75
+    fogTint: {r: 0.6, g: 0.63, b: 0.66, a: 1}
+    fogTintAmount: 0.3
+    rain: 0
+  fog:
+    sunIntensity: 0.3
+    ambient: 0.8
+    exposure: 0.8
+    shadow: 0.3
+    desaturation: 0.4
+    cloudCover: 0.85
+    fogVisibility: 0.3
+    fogTint: {r: 0.72, g: 0.74, b: 0.76, a: 1}
+    fogTintAmount: 0.5
+    rain: 0
+  rain:
+    sunIntensity: 0.2
+    ambient: 0.7
+    exposure: 0.65
+    shadow: 0.2
+    desaturation: 0.5
+    cloudCover: 1
+    fogVisibility: 0.5
+    fogTint: {r: 0.45, g: 0.49, b: 0.54, a: 1}
+    fogTintAmount: 0.4
+    rain: 1
+--- !u!114 &454401374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0248d6aff68d79743bd9d5df8266dae3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.RainEffect
+  followTarget: {fileID: 0}
+  rainMaterial: {fileID: 2100000, guid: a42ec8096423ea440887da0054654aa4, type: 2}
+  maxParticlesPerSecond: 2500
+  areaSize: 36
+  height: 16
+  fallSpeed: 26
+  dropWidth: 0.03
+  streakLength: 0.8
+  dropColor: {r: 0.75, g: 0.82, b: 0.9, a: 0.35}
+--- !u!114 &454401375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff41fa88253d3b74490b7b2fb40edb54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.DayNightCycle
+  timeOfDay: 10
+  dayLengthMinutes: 20
+  timeScale: 1
+  paused: 0
+  sun: {fileID: 0}
+  sunriseHour: 6
+  sunsetHour: 18
+  maxSunElevation: 60
+  noonYaw: -35
+  shadowType: 2
+  nightEndHour: 4.5
+  morningHour: 6.5
+  dayHour: 12
+  eveningHour: 18.5
+  nightStartHour: 21.5
+  morning:
+    sunColor: {r: 1, g: 0.72, b: 0.5, a: 1}
+    sunIntensity: 0.8
+    shadowStrength: 0.85
+    ambientSky: {r: 0.45, g: 0.55, b: 0.7, a: 1}
+    ambientEquator: {r: 0.45, g: 0.45, b: 0.48, a: 1}
+    ambientGround: {r: 0.22, g: 0.2, b: 0.18, a: 1}
+    skyExposure: 0.9
+    reflectionIntensity: 0.8
+    fogColor: {r: 0.75, g: 0.68, b: 0.62, a: 1}
+    fogVisibilityMultiplier: 0.7
+  day:
+    sunColor: {r: 1, g: 0.95, b: 0.84, a: 1}
+    sunIntensity: 1.1
+    shadowStrength: 1
+    ambientSky: {r: 0.55, g: 0.68, b: 0.88, a: 1}
+    ambientEquator: {r: 0.6, g: 0.64, b: 0.66, a: 1}
+    ambientGround: {r: 0.28, g: 0.27, b: 0.24, a: 1}
+    skyExposure: 1
+    reflectionIntensity: 1
+    fogColor: {r: 0.62, g: 0.68, b: 0.72, a: 1}
+    fogVisibilityMultiplier: 1
+  evening:
+    sunColor: {r: 1, g: 0.55, b: 0.28, a: 1}
+    sunIntensity: 0.7
+    shadowStrength: 0.9
+    ambientSky: {r: 0.4, g: 0.38, b: 0.52, a: 1}
+    ambientEquator: {r: 0.42, g: 0.34, b: 0.32, a: 1}
+    ambientGround: {r: 0.16, g: 0.13, b: 0.12, a: 1}
+    skyExposure: 0.7
+    reflectionIntensity: 0.6
+    fogColor: {r: 0.65, g: 0.45, b: 0.38, a: 1}
+    fogVisibilityMultiplier: 0.85
+  night:
+    sunColor: {r: 0.45, g: 0.55, b: 0.85, a: 1}
+    sunIntensity: 0
+    shadowStrength: 0
+    ambientSky: {r: 0.04, g: 0.05, b: 0.1, a: 1}
+    ambientEquator: {r: 0.03, g: 0.035, b: 0.07, a: 1}
+    ambientGround: {r: 0.015, g: 0.015, b: 0.02, a: 1}
+    skyExposure: 0.05
+    reflectionIntensity: 0.05
+    fogColor: {r: 0.03, g: 0.04, b: 0.07, a: 1}
+    fogVisibilityMultiplier: 0.7
+  driveAmbient: 1
+  driveSkybox: 1
+--- !u!4 &454401376
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &454401377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c058459128fa3345b891c27ec7ffdc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.EnvironmentDebugOverlay
+  visible: 1
+  offset: {x: 12, y: 12}
+  fontSize: 14
+--- !u!114 &454401378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 935a52517b1c21441b8b1b2496147baf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsCounter
+  visible: 1
+  fontSize: 14
+  updateInterval: 0.5
+--- !u!114 &454401379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f0d37381e41629468d585b6a77dd515, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.EnvironmentPersistence
+  loadOnStart: 1
+  saveOnQuit: 1
+--- !u!114 &454401380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454401370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8a07298864024c42b6aa302c32bbffa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.EnvironmentHotkeys
+  nextWeatherKey: 99
+  fastTimeKey: 100
+  pauseKey: 101
+  fastTimeScale: 60
 --- !u!1 &454749334
 GameObject:
   m_ObjectHideFlags: 0
@@ -19558,7 +19678,7 @@ Transform:
   m_GameObject: {fileID: 454749334}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.87599, y: 0.1, z: -52}
+  m_LocalPosition: {x: -3.36, y: 0.1, z: -54.76}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -30236,6 +30356,13 @@ GameObject:
   - component: {fileID: 706606955}
   - component: {fileID: 706606959}
   - component: {fileID: 706606958}
+  - component: {fileID: 706606963}
+  - component: {fileID: 706606962}
+  - component: {fileID: 706606961}
+  - component: {fileID: 706606960}
+  - component: {fileID: 706606964}
+  - component: {fileID: 706606965}
+  - component: {fileID: 706606966}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -30385,7 +30512,9 @@ MonoBehaviour:
   cameraTransform: {fileID: 330585546}
   mouseSensitivity: 0.15
   maxLookAngle: 85
-  crouchHeight: 1
+  crouchHeight: 1.3
+  crouchTransitionTime: 0.12
+  debugJump: 0
 --- !u!114 &706606955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30467,6 +30596,130 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ad64dba6a134f364c8eae94acf745971, type: 2}
   - {fileID: 11400000, guid: 1cc1d60d2b5f78e4c8ebefb9d5d3abb1, type: 2}
   - {fileID: 11400000, guid: f2f286b5949e0b5459ece75a6b11f620, type: 2}
+--- !u!114 &706606960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1f16596e4eb7045a6d78fe1a245ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentInput
+  equipment: {fileID: 706606963}
+  window: {fileID: 706606961}
+  slotKeys: 290000002a0000002b0000002c000000i
+  holsterKey: 22
+  useMouseWheel: 1
+--- !u!114 &706606961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2efc2aaf50bba4444a2378220f555fd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentWindow
+  equipment: {fileID: 706606963}
+  inventory: {fileID: 706606957}
+  toggleKey: 23
+  disableWhileOpen: []
+  showQuickBar: 1
+--- !u!114 &706606962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 173d76c7fc59ec147a537153bb42d5d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquippedItemView
+  equipment: {fileID: 706606963}
+  mount: {fileID: 0}
+  defaultMountPosition: {x: 0.35, y: -0.3, z: 0.6}
+  defaultMountRotation: {x: 0, y: 0, z: 0}
+  stripPhysics: 1
+  castShadows: 0
+--- !u!114 &706606963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c45df7872f643c24189f683bbf64c7a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentManager
+  inventory: {fileID: 706606957}
+  notifier: {fileID: 706606956}
+  autoActivateOnEquip: 1
+--- !u!114 &706606964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 773c9dfec810d734e90cefa4dddbcefb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FirstPersonHideHead
+  nameKeywords:
+  - Head
+  - Cap
+  - Hair
+  - Hat
+  - Helmet
+  - Face
+  logHidden: 1
+--- !u!114 &706606965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f67507af85047b4182ab8f461543c59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocomotionDirectionDriver
+  animator: {fileID: 0}
+  movementRoot: {fileID: 0}
+  facing: {fileID: 0}
+  paramX: MoveX
+  paramY: MoveY
+  dampTime: 0.08
+  maxSpeed: 15
+  measuredSpeed: 0
+--- !u!114 &706606966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b96967597dea7240ab48430fa9745fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraLeanFollow
+  animator: {fileID: 0}
+  cameraTransform: {fileID: 0}
+  strength: 0.8
+  verticalStrength: 0
+  smoothing: 14
 --- !u!1 &706977967
 GameObject:
   m_ObjectHideFlags: 0
@@ -54176,6 +54429,153 @@ MonoBehaviour:
   minPerHit: 2
   maxPerHit: 4
   depleteStyle: 0
+--- !u!1 &1470696231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1470696234}
+  - component: {fileID: 1470696233}
+  - component: {fileID: 1470696232}
+  - component: {fileID: 1470696235}
+  m_Layer: 0
+  m_Name: Point Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1470696232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470696231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!108 &1470696233
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470696231}
+  m_Enabled: 1
+  serializedVersion: 13
+  m_Type: 2
+  m_Color: {r: 1, g: 0.6039216, b: 0.3019608, a: 1}
+  m_Intensity: 4
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0.025
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &1470696234
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470696231}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.09, y: 8.4, z: 0.01}
+  m_LocalScale: {x: 0.8333333, y: 25, z: 0.8333333}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1509419244}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1470696235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470696231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08ece510de329d14197ce15e5d5fdd1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalEnvironment.NightLight
+  lights:
+  - {fileID: 1470696233}
+  turnOnBelowDaylight: 0.4
+  fadeSeconds: 3
+  flicker: 1
+  flickerAmount: 0.15
+  flickerSpeed: 7
 --- !u!1 &1471239889
 GameObject:
   m_ObjectHideFlags: 0
@@ -55494,7 +55894,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.04, z: 0}
   m_LocalScale: {x: 1.2, y: 0.04, z: 1.2}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1470696234}
   m_Father: {fileID: 595443690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &1509419245
@@ -78215,4 +78616,5 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 706606951}
   - {fileID: 1878279071}
-  - {fileID: 182580200}
+  - {fileID: 454401376}
+  - {fileID: 380769739}
