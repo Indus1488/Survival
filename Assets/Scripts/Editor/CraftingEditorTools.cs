@@ -10,7 +10,7 @@ public static class CraftingEditorTools
 {
     const string RecipesFolder = "Assets/Data/Recipes";
 
-    [MenuItem("Survival/Настроить крафт (выделите Capsule)")]
+    [MenuItem("Survival/Игрок/Крафт (выделите Capsule)")]
     static void SetupCrafting()
     {
         GameObject go = GetPlayer();
@@ -38,7 +38,7 @@ public static class CraftingEditorTools
         Debug.Log("[Survival] Крафт настроен. В игре: клавиша C. Рецептов в списке: " + system.recipes.Count);
     }
 
-    [MenuItem("Survival/Обновить список рецептов у игрока (выделите Capsule)")]
+    [MenuItem("Survival/Игрок/Обновить рецепты (выделите Capsule)")]
     static void RefreshRecipes()
     {
         GameObject go = GetPlayer();
@@ -57,7 +57,7 @@ public static class CraftingEditorTools
         Debug.Log("[Survival] Список рецептов обновлён: " + system.recipes.Count);
     }
 
-    [MenuItem("Survival/Создать тестовые рецепты")]
+    [MenuItem("Survival/Предметы/Создать тестовые рецепты")]
     static void CreateTestRecipesMenu()
     {
         CreateTestRecipes();

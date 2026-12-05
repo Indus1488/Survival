@@ -44,7 +44,7 @@ public class CrouchAnimationTool : EditorWindow
     bool scanned;
     Vector2 scroll;
 
-    [MenuItem("Survival/Анимация приседа")]
+    [MenuItem("Survival/Анимации/Присед")]
     static void Open()
     {
         GetWindow<CrouchAnimationTool>("Анимация приседа");

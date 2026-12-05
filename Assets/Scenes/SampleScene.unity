@@ -30816,6 +30816,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 184849665}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &186033755
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 46.47226
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.007206827
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -122.64355
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5780545108056687457, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8185793832496569501, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
+      propertyPath: m_Name
+      value: Ash 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3bcf6e78553a7f54c8bf39912b4124e3, type: 3}
 --- !u!1 &186099767
 GameObject:
   m_ObjectHideFlags: 0
@@ -50577,6 +50634,7 @@ GameObject:
   - component: {fileID: 317403893}
   - component: {fileID: 317403892}
   - component: {fileID: 317403891}
+  - component: {fileID: 317403894}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -50677,6 +50735,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 317403889}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &317403894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317403889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &317447238
 GameObject:
   m_ObjectHideFlags: 0
@@ -53290,13 +53383,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0.1}
+  m_LocalRotation: {x: 0.12592526, y: -0, z: -0, w: 0.99203974}
+  m_LocalPosition: {x: 0, y: 0.649, z: 0.47}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 706606951}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 14.468, y: 0, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -58556,6 +58649,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 361372919}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &361950571
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 49.33914
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00012413543
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -122.190285
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 405216939484306448, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5503166992987660084, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
+      propertyPath: m_Name
+      value: Spruce 4
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 11771f4bdb563b94f8dc795979cc688c, type: 3}
 --- !u!1 &362512944
 GameObject:
   m_ObjectHideFlags: 0
@@ -77466,6 +77616,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 480899316}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &480980306
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 43.05873
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0007201025
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -121.79339
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3241975800579615756, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3416579149820165379, guid: d84fef165871de449b201d71418260b4, type: 3}
+      propertyPath: m_Name
+      value: Birch 2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d84fef165871de449b201d71418260b4, type: 3}
 --- !u!1 &481112161
 GameObject:
   m_ObjectHideFlags: 0
@@ -93478,6 +93685,95 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 581858918}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &582409984
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 877522231894730670, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84c47b19c5c23ba47898008037cf54e6, type: 2}
+    - target: {fileID: 1682056229923426922, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f921608a94ebc5e41a984a2566dd7d90, type: 2}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 54.386864
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.01441943
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -120.77
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625952173410231607, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5729797686247255696, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f921608a94ebc5e41a984a2566dd7d90, type: 2}
+    - target: {fileID: 6005830534675166072, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f921608a94ebc5e41a984a2566dd7d90, type: 2}
+    - target: {fileID: 6313178463543892440, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: m_Name
+      value: Weeping_Willow 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6919869749148160165, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84c47b19c5c23ba47898008037cf54e6, type: 2}
+    - target: {fileID: 7026222619025049247, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84c47b19c5c23ba47898008037cf54e6, type: 2}
+    - target: {fileID: 7621564647189709440, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f921608a94ebc5e41a984a2566dd7d90, type: 2}
+    - target: {fileID: 7753750825218639465, guid: 129bedf984284034585eb52bf4b24977, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84c47b19c5c23ba47898008037cf54e6, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 129bedf984284034585eb52bf4b24977, type: 3}
 --- !u!1 &583221614
 GameObject:
   m_ObjectHideFlags: 0
@@ -110694,7 +110990,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1ecd18afd91a42141b75bde432cf9778, type: 2}
+  - {fileID: 2100000, guid: dba803d94240d6a4f8364c61344c1f66, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -112024,6 +112320,8 @@ GameObject:
   - component: {fileID: 706606964}
   - component: {fileID: 706606970}
   - component: {fileID: 706606971}
+  - component: {fileID: 706606972}
+  - component: {fileID: 706606973}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -112168,6 +112466,7 @@ MonoBehaviour:
   inventory: {fileID: 706606957}
   interactor: {fileID: 706606956}
   inventoryKey: 3
+  showInventoryList: 1
   showEnvironmentInfo: 1
   dayNight: {fileID: 0}
   weather: {fileID: 0}
@@ -112265,6 +112564,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentWindow
   equipment: {fileID: 706606963}
   inventory: {fileID: 706606957}
+  consumables: {fileID: 706606972}
   toggleKey: 23
   disableWhileOpen: []
   showQuickBar: 1
@@ -112502,6 +112802,52 @@ MonoBehaviour:
   showHud: 1
   hudOffset: {x: 24, y: 24}
   debugKeys: 1
+--- !u!114 &706606972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 397070aaf391fe64fb20d3587bec582a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConsumableUser
+  inventory: {fileID: 0}
+  stats: {fileID: 0}
+  notifier: {fileID: 0}
+  quickUseKey: 20
+  debugItems:
+  - {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+  - {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+  - {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+  debugGiveKey: 98
+--- !u!114 &706606973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706606947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2e6015b0597ffa4ea98de2e46d63269, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
+  inventory: {fileID: 0}
+  equipment: {fileID: 0}
+  consumables: {fileID: 0}
+  stats: {fileID: 0}
+  inventoryKey: 3
+  holsterKey: 22
+  hotbarKeys: 290000002a0000002b0000002c0000002d0000002e000000i
+  useMouseWheel: 1
+  showSlotNumbers: 1
+  inventoryColumns: 5
+  slotSize: 0.07
+  autoFillHotbar: 1
+  disableWhileOpen: []
 --- !u!1 &706832205
 GameObject:
   m_ObjectHideFlags: 0
@@ -116463,6 +116809,7 @@ GameObject:
   - component: {fileID: 727601697}
   - component: {fileID: 727601696}
   - component: {fileID: 727601695}
+  - component: {fileID: 727601698}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -116563,6 +116910,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 727601693}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &727601698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 727601693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &727788765
 GameObject:
   m_ObjectHideFlags: 0
@@ -141879,6 +142261,7 @@ GameObject:
   - component: {fileID: 880617553}
   - component: {fileID: 880617552}
   - component: {fileID: 880617551}
+  - component: {fileID: 880617554}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -141979,6 +142362,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 880617549}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &880617554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880617549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &881771587
 GameObject:
   m_ObjectHideFlags: 0
@@ -148861,6 +149279,7 @@ GameObject:
   - component: {fileID: 921517688}
   - component: {fileID: 921517687}
   - component: {fileID: 921517686}
+  - component: {fileID: 921517689}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -148961,6 +149380,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 921517684}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &921517689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921517684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &922033627
 GameObject:
   m_ObjectHideFlags: 0
@@ -162300,6 +162754,7 @@ GameObject:
   - component: {fileID: 1000586817}
   - component: {fileID: 1000586816}
   - component: {fileID: 1000586815}
+  - component: {fileID: 1000586818}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -162400,6 +162855,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1000586813}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1000586818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000586813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1001591634
 GameObject:
   m_ObjectHideFlags: 0
@@ -165305,6 +165795,7 @@ GameObject:
   - component: {fileID: 1017053991}
   - component: {fileID: 1017053990}
   - component: {fileID: 1017053989}
+  - component: {fileID: 1017053992}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -165405,6 +165896,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1017053987}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1017053992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017053987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1017624144
 GameObject:
   m_ObjectHideFlags: 0
@@ -167735,6 +168261,7 @@ GameObject:
   - component: {fileID: 1033009011}
   - component: {fileID: 1033009010}
   - component: {fileID: 1033009009}
+  - component: {fileID: 1033009012}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -167835,6 +168362,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1033009007}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1033009012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033009007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1033483301
 GameObject:
   m_ObjectHideFlags: 0
@@ -178615,6 +179177,7 @@ GameObject:
   - component: {fileID: 1094664570}
   - component: {fileID: 1094664569}
   - component: {fileID: 1094664568}
+  - component: {fileID: 1094664571}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -178715,6 +179278,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1094664566}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1094664571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094664566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1095288044
 GameObject:
   m_ObjectHideFlags: 0
@@ -220881,6 +221479,7 @@ GameObject:
   - component: {fileID: 1341422611}
   - component: {fileID: 1341422610}
   - component: {fileID: 1341422609}
+  - component: {fileID: 1341422612}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -220981,6 +221580,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1341422607}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1341422612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341422607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1342424485
 GameObject:
   m_ObjectHideFlags: 0
@@ -233216,6 +233850,7 @@ GameObject:
   - component: {fileID: 1418035833}
   - component: {fileID: 1418035832}
   - component: {fileID: 1418035831}
+  - component: {fileID: 1418035834}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -233316,6 +233951,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1418035829}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1418035834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418035829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1420961815
 GameObject:
   m_ObjectHideFlags: 0
@@ -251395,6 +252065,7 @@ GameObject:
   - component: {fileID: 1531401195}
   - component: {fileID: 1531401194}
   - component: {fileID: 1531401193}
+  - component: {fileID: 1531401196}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -251495,6 +252166,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1531401191}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1531401196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531401191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1532559842
 GameObject:
   m_ObjectHideFlags: 0
@@ -287779,6 +288485,7 @@ GameObject:
   - component: {fileID: 1738714057}
   - component: {fileID: 1738714056}
   - component: {fileID: 1738714055}
+  - component: {fileID: 1738714058}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -287879,6 +288586,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738714053}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1738714058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738714053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1738797720
 GameObject:
   m_ObjectHideFlags: 0
@@ -295319,6 +296061,7 @@ GameObject:
   - component: {fileID: 1784903924}
   - component: {fileID: 1784903923}
   - component: {fileID: 1784903922}
+  - component: {fileID: 1784903925}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -295419,6 +296162,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1784903920}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1784903925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1784903920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1786481335
 GameObject:
   m_ObjectHideFlags: 0
@@ -301688,6 +302466,7 @@ GameObject:
   - component: {fileID: 1817084489}
   - component: {fileID: 1817084488}
   - component: {fileID: 1817084487}
+  - component: {fileID: 1817084490}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -301788,6 +302567,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1817084485}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1817084490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1817084485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1818131055
 GameObject:
   m_ObjectHideFlags: 0
@@ -328468,6 +329282,7 @@ GameObject:
   - component: {fileID: 1988323993}
   - component: {fileID: 1988323992}
   - component: {fileID: 1988323991}
+  - component: {fileID: 1988323994}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -328568,6 +329383,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1988323989}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1988323994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1988323989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &1989586422
 GameObject:
   m_ObjectHideFlags: 0
@@ -334850,6 +335700,7 @@ GameObject:
   - component: {fileID: 2029960846}
   - component: {fileID: 2029960845}
   - component: {fileID: 2029960844}
+  - component: {fileID: 2029960847}
   m_Layer: 0
   m_Name: Container_Loot
   m_TagString: Untagged
@@ -334950,6 +335801,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2029960842}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2029960847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029960842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c8621ac56ab1d743aa140da8bbffe46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootContainer
+  containerName: "\u042F\u0449\u0438\u043A"
+  lootTable:
+  - item: {fileID: 11400000, guid: 3c71db8e4409acc42af411bf34d862d7, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 2
+  - item: {fileID: 11400000, guid: ee658521ca18fb044a68e7e09acd0983, type: 2}
+    chance: 0.5
+    minCount: 1
+    maxCount: 1
+  - item: {fileID: 11400000, guid: d0d5bd32c0396224d90d2b6f82745000, type: 2}
+    chance: 0.35
+    minCount: 1
+    maxCount: 3
+  - item: {fileID: 11400000, guid: 10b059584afc87b49837ba92d32e001e, type: 2}
+    chance: 0.6
+    minCount: 2
+    maxCount: 6
+  - item: {fileID: 11400000, guid: c8077a5fd6bca754eae621c7249861b7, type: 2}
+    chance: 0.4
+    minCount: 2
+    maxCount: 5
+  refillMinutes: 0
 --- !u!1 &2030004970
 GameObject:
   m_ObjectHideFlags: 0
@@ -340049,7 +340935,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1ecd18afd91a42141b75bde432cf9778, type: 2}
+  - {fileID: 2100000, guid: dba803d94240d6a4f8364c61344c1f66, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -352412,3 +353298,7 @@ SceneRoots:
   - {fileID: 454401376}
   - {fileID: 704724540}
   - {fileID: 1782610607}
+  - {fileID: 186033755}
+  - {fileID: 480980306}
+  - {fileID: 361950571}
+  - {fileID: 582409984}

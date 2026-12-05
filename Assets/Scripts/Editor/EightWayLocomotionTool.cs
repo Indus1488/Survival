@@ -50,7 +50,7 @@ public class EightWayLocomotionTool : EditorWindow
     bool scanned;
     Vector2 scroll;
 
-    [MenuItem("Survival/8-направленное движение")]
+    [MenuItem("Survival/Анимации/8-направленное движение")]
     static void Open()
     {
         GetWindow<EightWayLocomotionTool>("8-направленное движение");

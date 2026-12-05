@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 // Пункты меню Survival для экипировки: настройка игрока, тестовые предметы, выдача предметов в Play.
 public static class EquipmentEditorTools
 {
-    [MenuItem("Survival/Настроить экипировку (выделите Capsule)")]
+    [MenuItem("Survival/Игрок/Экипировка (выделите Capsule)")]
     static void SetupEquipment()
     {
         GameObject go = Selection.activeGameObject;
@@ -54,7 +54,7 @@ public static class EquipmentEditorTools
                   ". В игре: I — окно экипировки, 1–4 — предмет в руки.");
     }
 
-    [MenuItem("Survival/Сделать тестовые предметы экипируемыми")]
+    [MenuItem("Survival/Предметы/Сделать тестовые предметы экипируемыми")]
     static void ConfigureTestItemsMenu()
     {
         int n = ConfigureTestItems();

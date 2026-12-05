@@ -10,7 +10,7 @@ using UnityEngine;
 
 public static class ConsumableEditorTools
 {
-    [MenuItem("Survival/Настроить расходники (выделите Capsule)")]
+    [MenuItem("Survival/Игрок/Расходники (выделите Capsule)")]
     static void SetupConsumables()
     {
         SetupOn(Selection.activeGameObject, true);

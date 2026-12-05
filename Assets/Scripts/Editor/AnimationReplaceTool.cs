@@ -36,7 +36,7 @@ public class AnimationReplaceTool : EditorWindow
     readonly List<AnimationClip> pool = new List<AnimationClip>();
     Vector2 scroll;
 
-    [MenuItem("Survival/Замена анимаций")]
+    [MenuItem("Survival/Анимации/Замена анимаций")]
     static void Open()
     {
         GetWindow<AnimationReplaceTool>("Замена анимаций");

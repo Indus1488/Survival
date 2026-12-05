@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 // Пункты меню Survival: настройка игрока и создание тестовых предметов.
 public static class SurvivalEditorTools
 {
-    [MenuItem("Survival/Настроить игрока (выделите Capsule)")]
+    [MenuItem("Survival/Игрок/Основа игрока (выделите Capsule)")]
     static void SetupPlayer()
     {
         GameObject go = Selection.activeGameObject;
@@ -38,7 +38,7 @@ public static class SurvivalEditorTools
         Debug.Log("[Survival] Игрок '" + go.name + "' настроен: Inventory, PlayerInteractor, SurvivalHUD.");
     }
 
-    [MenuItem("Survival/Создать тестовые предметы (Дерево, Камень)")]
+    [MenuItem("Survival/Предметы/Создать тестовые предметы (Дерево, Камень)")]
     static void CreateTestItems()
     {
         GetOrCreateItem("wood", "Дерево", 100);

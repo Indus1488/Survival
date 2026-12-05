@@ -10,7 +10,7 @@ public static class EnvironmentEditorTools
 {
     const string MaterialPath = "Assets/Generated/Materials/Loc_Rain.mat";
 
-    [MenuItem("Survival/Настроить окружение (день, ночь, погода)")]
+    [MenuItem("Survival/Мир/Окружение (день, ночь, погода)")]
     static void SetupEnvironment()
     {
         var existing = Object.FindFirstObjectByType<EnvironmentController>();

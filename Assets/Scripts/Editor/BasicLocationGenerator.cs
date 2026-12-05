@@ -67,7 +67,7 @@ public class BasicLocationGenerator : EditorWindow
              matRock, matTrunk, matLeafA, matLeafB, matDark, matRoof, matHouseA, matHouseB,
              matHay, matField, matField2, matWater, matBlue, matRed;
 
-    [MenuItem("Survival/Генератор базовой локации")]
+    [MenuItem("Survival/Мир/Генератор базовой локации")]
     static void Open()
     {
         var window = GetWindow<BasicLocationGenerator>("Локация");

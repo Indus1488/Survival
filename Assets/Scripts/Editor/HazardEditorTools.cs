@@ -8,13 +8,13 @@ using UnityEngine.SceneManagement;
 
 public static class HazardEditorTools
 {
-    [MenuItem("Survival/Создать зону радиации")]
+    [MenuItem("Survival/Мир/Зона радиации")]
     static void CreateRadiation()
     {
         Create("RadiationZone", "Зона радиации", 12f, 0f, 3f);
     }
 
-    [MenuItem("Survival/Создать источник жары")]
+    [MenuItem("Survival/Мир/Источник жары")]
     static void CreateHeat()
     {
         Create("HeatZone", "Источник жары", 8f, 20f, 0f);

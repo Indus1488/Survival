@@ -9,7 +9,7 @@ using UnityEngine;
 
 public static class StatsEditorTools
 {
-    [MenuItem("Survival/Настроить характеристики игрока (выделите Capsule)")]
+    [MenuItem("Survival/Игрок/Характеристики (выделите Capsule)")]
     static void SetupStats()
     {
         var go = Selection.activeGameObject;

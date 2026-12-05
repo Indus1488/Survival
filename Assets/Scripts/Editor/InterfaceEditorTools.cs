@@ -10,7 +10,7 @@ using UnityEngine;
 
 public static class InterfaceEditorTools
 {
-    [MenuItem("Survival/Настроить интерфейс инвентаря (выделите Capsule)")]
+    [MenuItem("Survival/Игрок/Интерфейс инвентаря (выделите Capsule)")]
     static void SetupInterface()
     {
         GameObject go = Selection.activeGameObject;
