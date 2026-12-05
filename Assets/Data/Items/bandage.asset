@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10c83c259a85c374c884781eda972678, type: 3}
+  m_Name: bandage
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: bandage
+  displayName: "\u0411\u0438\u043D\u0442"
+  maxStack: 10
+  icon: {fileID: 0}
+  description: 
+  equippable: 0
+  equipSlot: 0
+  usableInHands: 0
+  heldPrefab: {fileID: 0}
+  heldPosition: {x: 0, y: 0, z: 0}
+  heldRotation: {x: 0, y: 0, z: 0}
+  heldScale: {x: 1, y: 1, z: 1}
+  isMeleeWeapon: 0
+  meleeDamage: 15
+  meleeRange: 2.2
+  meleeCooldown: 0.6
+  meleeRadius: 0.3
+  consumable: 1
+  healthRestore: 25
+  hungerRestore: 0
+  thirstRestore: 0
+  useSeconds: 3.5

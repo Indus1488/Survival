@@ -11,6 +11,8 @@ public class SurvivalHUD : MonoBehaviour
     public Inventory inventory;
     public PlayerInteractor interactor;
     public Key inventoryKey = Key.Tab;
+    [Tooltip("Старый текстовый список инвентаря по Tab. Выключается сам, если на игроке есть InventoryUI.")]
+    public bool showInventoryList = true;
 
     [Header("Время и погода (находятся сами, если есть в сцене)")]
     public bool showEnvironmentInfo = true;
@@ -66,7 +68,7 @@ public class SurvivalHUD : MonoBehaviour
     void Update()
     {
         var keyboard = Keyboard.current;
-        if (keyboard != null && keyboard[inventoryKey].wasPressedThisFrame)
+        if (showInventoryList && keyboard != null && keyboard[inventoryKey].wasPressedThisFrame)
             inventoryOpen = !inventoryOpen;
     }
 
@@ -141,7 +143,7 @@ public class SurvivalHUD : MonoBehaviour
         }
         GUI.color = Color.white;
 
-        if (inventoryOpen && inventory != null)
+        if (showInventoryList && inventoryOpen && inventory != null)
             DrawInventory(w, h);
     }
 

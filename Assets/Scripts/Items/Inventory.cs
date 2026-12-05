@@ -74,6 +74,26 @@ public class Inventory : MonoBehaviour
         return left;
     }
 
+    // Меняет два слота местами. Если второй слот пуст (за пределами списка), предмет уходит в конец.
+    public void Swap(int a, int b)
+    {
+        if (a < 0 || a >= stacks.Count || a == b) return;
+
+        if (b < 0 || b >= stacks.Count)
+        {
+            var s = stacks[a];
+            stacks.RemoveAt(a);
+            stacks.Add(s);
+        }
+        else
+        {
+            var tmp = stacks[a];
+            stacks[a] = stacks[b];
+            stacks[b] = tmp;
+        }
+        if (Changed != null) Changed();
+    }
+
     public int Count(ItemData item)
     {
         int total = 0;

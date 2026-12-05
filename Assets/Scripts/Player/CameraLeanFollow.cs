@@ -30,6 +30,12 @@ public class CameraLeanFollow : MonoBehaviour
     Vector3 lastPosition;
     bool hasBaseline;
 
+    // Что мы записали в камеру в прошлом кадре: нужно, чтобы убрать свой сдвиг, если PlayerMovement
+    // не сбросил положение камеры (он отключается, пока открыт инвентарь или крафт)
+    Vector3 lastBaseLocal;
+    Vector3 lastWrittenLocal;
+    bool hasWritten;
+
     void Start()
     {
         if (animator == null) animator = GetComponentInChildren<Animator>();
@@ -73,7 +79,14 @@ public class CameraLeanFollow : MonoBehaviour
 
         smoothedOffset = Vector3.Lerp(smoothedOffset, offset, 1f - Mathf.Exp(-smoothing * dt));
 
-        // PlayerMovement каждый кадр заново ставит localPosition камеры, поэтому сдвиг не накапливается
+        // Обычно PlayerMovement каждый кадр заново ставит localPosition камеры, и сдвиг не накапливается.
+        // Если он отключён, положение камеры осталось нашим с прошлого кадра: сначала убираем старый сдвиг.
+        if (hasWritten && (cameraTransform.localPosition - lastWrittenLocal).sqrMagnitude < 1e-10f)
+            cameraTransform.localPosition = lastBaseLocal;
+
+        lastBaseLocal = cameraTransform.localPosition;
         cameraTransform.position += transform.TransformDirection(smoothedOffset);
+        lastWrittenLocal = cameraTransform.localPosition;
+        hasWritten = true;
     }
 }

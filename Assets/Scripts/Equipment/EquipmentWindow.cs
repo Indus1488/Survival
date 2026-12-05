@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 //
 //   I            - открыть/закрыть окно (Esc тоже закрывает)
 //   Стрелки      - выбор предмета в списке инвентаря
-//   Enter        - экипировать выбранный предмет
+//   Enter        - экипировать выбранный предмет (расходник — использовать)
 //   Мышь         - кнопки "Экипировать", "Снять", "В руки / Убрать"
 //
 // Слева: слоты экипировки. Справа: предметы из существующего Inventory.
@@ -19,6 +19,8 @@ public class EquipmentWindow : MonoBehaviour
 {
     public EquipmentManager equipment;
     public Inventory inventory;
+    [Tooltip("Использование еды, воды и лекарств. Если пусто, берётся с этого же объекта; без него кнопка \"Использовать\" неактивна.")]
+    public ConsumableUser consumables;
     public Key toggleKey = Key.I;
 
     [Tooltip("Что отключать, пока окно открыто. Если пусто, найдутся PlayerMovement и PlayerInteractor. " +
@@ -58,6 +60,7 @@ public class EquipmentWindow : MonoBehaviour
     {
         if (equipment == null) equipment = GetComponent<EquipmentManager>();
         if (inventory == null) inventory = GetComponent<Inventory>();
+        if (consumables == null) consumables = GetComponent<ConsumableUser>();
 
         if (disableWhileOpen == null || disableWhileOpen.Length == 0)
         {
@@ -120,7 +123,7 @@ public class EquipmentWindow : MonoBehaviour
             int index = IndexOfSelected();
             if (keyboard.downArrowKey.wasPressedThisFrame) selected = rows[(index + 1) % rows.Count].item;
             if (keyboard.upArrowKey.wasPressedThisFrame) selected = rows[(index - 1 + rows.Count) % rows.Count].item;
-            if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) EquipSelected();
+            if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) ActivateSelected();
         }
     }
 
@@ -225,6 +228,18 @@ public class EquipmentWindow : MonoBehaviour
         if (selected != null) equipment.Equip(selected);
     }
 
+    void UseSelected()
+    {
+        if (selected != null && consumables != null) consumables.TryUse(selected);
+    }
+
+    // Enter: расходник используем, всё остальное экипируем
+    void ActivateSelected()
+    {
+        if (selected != null && selected.IsConsumable && !selected.equippable) UseSelected();
+        else EquipSelected();
+    }
+
     // ================== ОТРИСОВКА ==================
     void BuildStyles()
     {
@@ -307,7 +322,7 @@ public class EquipmentWindow : MonoBehaviour
         GUILayout.BeginArea(new Rect(rect.x + 16f, rect.y + 12f, rect.width - 32f, rect.height - 24f));
 
         GUILayout.Label("Экипировка", title);
-        GUILayout.Label("I или Esc — закрыть    Стрелки — выбор    Enter — экипировать    1–4 в игре — предмет в руки", small);
+        GUILayout.Label("I или Esc — закрыть    Стрелки — выбор    Enter — экипировать/использовать    1–4 в игре — предмет в руки", small);
         GUILayout.Space(8f);
 
         GUILayout.BeginHorizontal();
@@ -371,12 +386,14 @@ public class EquipmentWindow : MonoBehaviour
         {
             var row = rows[i];
             bool can = row.item.equippable;
+            bool usable = row.item.IsConsumable;
 
             GUI.backgroundColor = row.item == selected ? new Color(0.45f, 0.8f, 0.45f) : Color.white;
-            GUI.contentColor = can ? Color.white : new Color(1f, 1f, 1f, 0.5f);
+            GUI.contentColor = (can || usable) ? Color.white : new Color(1f, 1f, 1f, 0.5f);
 
             string text = row.item.displayName + "  ×" + row.count;
             if (can) text += "   [" + EquipmentSlot.GetDisplayName(row.item.equipSlot) + "]";
+            else if (usable) text += "   [Расходник]";
 
             if (GUILayout.Button(text, rowButton))
             {
@@ -391,6 +408,15 @@ public class EquipmentWindow : MonoBehaviour
         DrawDetails();
 
         GUILayout.EndVertical();
+    }
+
+    static string DescribeEffect(ItemData item)
+    {
+        string s = "";
+        if (item.healthRestore > 0f) s += "здоровье +" + item.healthRestore.ToString("0.#") + "  ";
+        if (item.hungerRestore > 0f) s += "еда +" + item.hungerRestore.ToString("0.#") + "  ";
+        if (item.thirstRestore > 0f) s += "вода +" + item.thirstRestore.ToString("0.#") + "  ";
+        return s.TrimEnd();
     }
 
     void DrawDetails()
@@ -409,9 +435,14 @@ public class EquipmentWindow : MonoBehaviour
                 if (selected.usableInHands && selected.heldPrefab == null)
                     GUILayout.Label("Модель для рук не назначена (предмет экипируется без неё)", small);
             }
-            else
+            else if (!selected.IsConsumable)
             {
                 GUILayout.Label("Этот предмет нельзя экипировать", label);
+            }
+
+            if (selected.IsConsumable)
+            {
+                GUILayout.Label("Эффект: " + DescribeEffect(selected) + "   •   " + selected.useSeconds.ToString("0.#") + " с", label);
             }
         }
 
@@ -421,6 +452,11 @@ public class EquipmentWindow : MonoBehaviour
         GUI.contentColor = statusOk ? new Color(0.6f, 1f, 0.6f) : new Color(1f, 0.5f, 0.45f);
         GUILayout.Label(status, wrapped, GUILayout.Height(label.fontSize * 2.4f));
         GUI.contentColor = Color.white;
+
+        bool canUse = selected != null && selected.IsConsumable && consumables != null;
+        GUI.enabled = canUse;
+        if (GUILayout.Button("Использовать (Enter)", bigButton, GUILayout.Height(label.fontSize * 2.4f)))
+            pending = UseSelected;
 
         GUI.enabled = selected != null && selected.equippable;
         if (GUILayout.Button("Экипировать (Enter)", bigButton, GUILayout.Height(label.fontSize * 2.4f)))
