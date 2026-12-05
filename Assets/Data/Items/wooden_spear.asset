@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: "\u0414\u0435\u0440\u0435\u0432\u044F\u043D\u043D\u043E\u0435 \u043A\u043E\u043F\u044C\u0451"
   maxStack: 1
   icon: {fileID: 0}
+  description: 
   equippable: 1
   equipSlot: 0
   usableInHands: 1
@@ -23,3 +24,13 @@ MonoBehaviour:
   heldPosition: {x: 0, y: 0, z: 0}
   heldRotation: {x: 0, y: 0, z: 0}
   heldScale: {x: 1, y: 1, z: 1}
+  isMeleeWeapon: 1
+  meleeDamage: 30
+  meleeRange: 2.8
+  meleeCooldown: 0.9
+  meleeRadius: 0.3
+  consumable: 0
+  healthRestore: 0
+  hungerRestore: 0
+  thirstRestore: 0
+  useSeconds: 1
