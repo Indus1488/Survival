@@ -22,6 +22,12 @@ public class PlayerMovement : MonoBehaviour
     [Tooltip("Сколько секунд занимает присед/вставание.")]
     public float crouchTransitionTime = 0.12f;
 
+    [Header("Анимация прыжка")]
+    [Tooltip("Сколько секунд после потери земли ещё считаем, что игрок стоит. Убирает мерцание Grounded на неровностях и по краям террейна, из-за которого анимация прыжка срабатывала сама.")]
+    [Min(0f)] public float groundedGrace = 0.1f;
+    [Tooltip("Сколько секунд держать параметр Jump = true после нажатия пробела, чтобы Animator успел начать прыжок.")]
+    [Min(0.05f)] public float jumpAnimWindow = 0.12f;
+
     [Header("Диагностика")]
     [Tooltip("Писать в Console моменты касания земли и отрыва (для поиска проблем с прыжком).")]
     public bool debugJump = false;
@@ -38,8 +44,9 @@ public class PlayerMovement : MonoBehaviour
     private float currentHeight;
 
     private bool isCrouching;
-    private bool isJumping;
     private bool lastGrounded;
+    private float lastGroundedTime = float.NegativeInfinity;
+    private float jumpAnimUntil = float.NegativeInfinity;
 
     private void Awake()
     {
@@ -135,7 +142,8 @@ public class PlayerMovement : MonoBehaviour
             !isCrouching)
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            isJumping = true;
+            jumpAnimUntil = Time.time + jumpAnimWindow;
+            lastGroundedTime = float.NegativeInfinity;   // в анимации сразу «в воздухе»
         }
 
         verticalVelocity += gravity * Time.deltaTime;
@@ -277,15 +285,15 @@ public class PlayerMovement : MonoBehaviour
         SetFloatParameter("Speed", speedValue);
         SetFloatParameter("MotionSpeed", movementAmount);
 
-        bool grounded = controller.isGrounded;
+        // Стабильное «стою на земле»: короткие потери контакта (неровности, края террейна) не считаем
+        bool touching = controller.isGrounded;
+        if (touching) lastGroundedTime = Time.time;
+        bool grounded = touching || Time.time - lastGroundedTime < groundedGrace;
 
         SetBoolParameter("Grounded", grounded);
         SetBoolParameter("Crouching", isCrouching);
-        SetBoolParameter("Jump", isJumping);
+        SetBoolParameter("Jump", Time.time < jumpAnimUntil);
         SetBoolParameter("FreeFall", !grounded && verticalVelocity < -0.1f);
-
-        if (grounded)
-            isJumping = false;
     }
 
     private void SetFloatParameter(string name, float value)

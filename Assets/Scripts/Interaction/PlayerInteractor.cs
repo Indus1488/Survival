@@ -6,11 +6,14 @@ using UnityEngine.InputSystem;
 // Пускает луч из камеры, находит объект впереди и по нажатию:
 //   E          -> IInteractable.Interact
 //   ЛКМ (зажав) -> IHittable.Hit (с задержкой между ударами)
+// Если на игроке есть PlayerActionAnimator с настроенным слоем анимаций, добыча ресурсов
+// (ResourceNode) идёт через замах киркой: удар засчитывается в момент удара в анимации.
 public class PlayerInteractor : MonoBehaviour
 {
     [Header("Ссылки (если пусто — найдутся сами)")]
     public Camera playerCamera;
     public Inventory inventory;
+    public PlayerActionAnimator actionAnimator;
 
     [Header("Настройки")]
     public float reach = 3f;            // дальность взаимодействия, м
@@ -31,6 +34,7 @@ public class PlayerInteractor : MonoBehaviour
         if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>();
         if (playerCamera == null) playerCamera = Camera.main;
         if (inventory == null) inventory = GetComponent<Inventory>();
+        if (actionAnimator == null) actionAnimator = GetComponent<PlayerActionAnimator>();
     }
 
     void OnDisable()
@@ -55,10 +59,33 @@ public class PlayerInteractor : MonoBehaviour
             currentInteractable.Interact(this);
 
         if (mouse != null && mouse.leftButton.isPressed && currentHittable != null && Time.time >= nextHitTime)
+            StartHit(currentHittable);
+    }
+
+    void StartHit(IHittable target)
+    {
+        // Ресурс + настроенная анимация: замах киркой, удар в нужный момент анимации
+        if (target is ResourceNode && actionAnimator != null && actionAnimator.IsReady)
         {
-            nextHitTime = Time.time + hitCooldown;
-            currentHittable.Hit(this);
+            float swingDuration;
+            if (actionAnimator.PlayMining(() => ApplyDelayedHit(target), out swingDuration))
+                nextHitTime = Time.time + Mathf.Max(hitCooldown, swingDuration);
+            return;   // нельзя замахнуться сейчас (в воздухе, мёртв): попробуем в следующем кадре
         }
+
+        nextHitTime = Time.time + hitCooldown;
+        target.Hit(this);
+    }
+
+    // Вызывается в момент удара в анимации. Если игрок успел отвернуться, замах пропадает впустую.
+    void ApplyDelayedHit(IHittable target)
+    {
+        var component = target as UnityEngine.Object;
+        if (component == null) return;                  // ресурс уже исчез
+        if (!isActiveAndEnabled) return;                // открыто окно или игрок выключен
+        if (!object.ReferenceEquals(currentHittable, target)) return;
+
+        target.Hit(this);
     }
 
     void FindTarget()

@@ -6,6 +6,8 @@ using UnityEngine;
 // Игрок наводит прицел и нажимает E — всё содержимое переходит в инвентарь.
 // Если инвентарь полон, то лишнее остаётся в контейнере.
 // Работает через уже существующие IInteractable, PlayerInteractor и Inventory.
+// Если на игроке настроен PlayerActionAnimator, сначала играется анимация подбирания,
+// а предметы попадают в инвентарь в момент, когда рука берёт их.
 // Повесьте на объект с коллайдером (или используйте меню Survival -> Лут).
 public class LootContainer : MonoBehaviour, IInteractable
 {
@@ -31,6 +33,7 @@ public class LootContainer : MonoBehaviour, IInteractable
 
     readonly List<ItemStack> contents = new List<ItemStack>();
     bool generated;
+    bool busy;              // идёт анимация подбирания
     float emptiedAt = -1f;
 
     void Awake()
@@ -50,7 +53,7 @@ public class LootContainer : MonoBehaviour, IInteractable
 
     public void Interact(PlayerInteractor who)
     {
-        if (who == null) return;
+        if (who == null || busy) return;
         TryRefill();
 
         if (contents.Count == 0)
@@ -58,6 +61,26 @@ public class LootContainer : MonoBehaviour, IInteractable
             who.Say(containerName + " пуст");
             return;
         }
+
+        var anim = who.actionAnimator;
+        if (anim != null && anim.IsReady)
+        {
+            // Анимация подбирания; предметы отдаём в момент, когда рука берёт их
+            busy = anim.PlayPickup(() =>
+            {
+                busy = false;
+                if (this != null) Collect(who);
+            });
+            return;   // не получилось начать (в воздухе, мёртв): нажатие E пропускаем
+        }
+
+        Collect(who);
+    }
+
+    void Collect(PlayerInteractor who)
+    {
+        TryRefill();
+        if (contents.Count == 0) return;
 
         var inventory = who.inventory;
         if (inventory == null)
