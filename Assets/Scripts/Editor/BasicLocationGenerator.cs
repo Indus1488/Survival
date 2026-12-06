@@ -629,10 +629,14 @@ public class BasicLocationGenerator : EditorWindow
             Prim(PrimitiveType.Cube, "FieldRow", g, new Vector3(-17f + i * 2.4f, 0.08f, 12f), new Vector3(0.5f, 0.1f, 16f),
                  matField2, null, false);
 
-        // Стога
-        Prim(PrimitiveType.Sphere, "Haystack", g, new Vector3(22f, 0.7f, 2f), new Vector3(2.6f, 2.1f, 2.6f), matHay);
-        Prim(PrimitiveType.Sphere, "Haystack", g, new Vector3(22.5f, 0.7f, 5.5f), new Vector3(2.2f, 1.8f, 2.2f), matHay);
-        Prim(PrimitiveType.Sphere, "Haystack", g, new Vector3(19f, 0.7f, 4f), new Vector3(2.4f, 1.9f, 2.4f), matHay);
+        // Вырубка у поля: пни вместо стогов сена (под стога нет моделей, а под пни есть Scan Stump)
+        Vector3[] cutStumps = { new Vector3(22f, 0.25f, 2f), new Vector3(22.5f, 0.25f, 5.5f), new Vector3(19f, 0.25f, 4f) };
+        foreach (Vector3 sp in cutStumps)
+        {
+            GameObject cut = Prim(PrimitiveType.Cylinder, "Stump", g, sp, new Vector3(0.8f, 0.25f, 0.8f), matTrunk);
+            if (itemWood != null)
+                cut.AddComponent<ResourceNode>().Setup("Пень", "Рубить", itemWood, 3, 1, 2, DepleteStyle.Shrink);
+        }
 
         // Загон: столбы и жерди
         for (int i = -4; i <= 4; i++)
@@ -830,14 +834,14 @@ public class BasicLocationGenerator : EditorWindow
              Quaternion.Euler(0f, 10f, 0f));
         Prim(PrimitiveType.Cube, "Container_Loot", hall, new Vector3(0f, 0.7f, 1.5f), new Vector3(1.2f, 1f, 0.9f), matWood,
              Quaternion.Euler(0f, -15f, 0f));
+        // Бочки вместо поддонов (под поддоны и контейнеры нет моделей, а под бочки и машины есть)
         for (int i = 0; i < 3; i++)
-            Prim(PrimitiveType.Cube, "Pallet", hall, new Vector3(3f + i * 1.5f, 0.28f, -1.5f), new Vector3(1.2f, 0.15f, 1.2f), matWood);
+            Prim(PrimitiveType.Cylinder, "Barrel", hall, new Vector3(3f + i * 1.5f, 0.75f, -1.5f), new Vector3(0.7f, 0.55f, 0.7f), matMetal);
 
-        // Морские контейнеры снаружи
-        Prim(PrimitiveType.Cube, "ShippingContainer", g, new Vector3(14f, 1.3f, -3f), new Vector3(2.5f, 2.6f, 6f), matBlue);
-        Prim(PrimitiveType.Cube, "ShippingContainer", g, new Vector3(14f, 1.3f, 3.5f), new Vector3(2.5f, 2.6f, 6f), matRed);
-        Prim(PrimitiveType.Cube, "ShippingContainer", g, new Vector3(14.5f, 3.9f, 0f), new Vector3(2.5f, 2.6f, 6f), matMetal,
-             Quaternion.Euler(0f, 6f, 0f));
+        // Брошенные машины вместо морских контейнеров снаружи
+        BuildCar(g, new Vector3(14f, 0f, -3f), 5f, matBlue);
+        BuildCar(g, new Vector3(14f, 0f, 3.5f), -8f, matRed);
+        BuildCar(g, new Vector3(18.5f, 0f, 0.5f), 40f, matMetal);
         BuildCar(g, new Vector3(-6f, 0f, -11f), 70f, matMetal);
     }
 

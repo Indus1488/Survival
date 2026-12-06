@@ -50,9 +50,7 @@ public partial class AssetManagerWindow
         AddModel("quarry", "Камни карьера", "QuarryStone", FitMode.Largest, 0.10f, true);
         AddModel("stump", "Пни", "Stump", FitMode.Height, 0.10f, true);
         AddModel("barrel", "Бочки", "Barrel", FitMode.Height, 0f, true);
-        AddModel("container", "Морские контейнеры", "ShippingContainer", FitMode.Largest, 0f, false);
-        AddModel("hay", "Стога сена", "Haystack", FitMode.Largest, 0.10f, true);
-        AddModel("pallet", "Поддоны", "Pallet", FitMode.Largest, 0f, false);
+        AddModel("vehicle", "Брошенные машины", "Wreck_Car", FitMode.Largest, 0f, false);
         AddModel("loot", "Ящики с лутом", "Container_Loot", FitMode.Largest, 0f, false);
 
         // Виды, которые вы добавили сами
